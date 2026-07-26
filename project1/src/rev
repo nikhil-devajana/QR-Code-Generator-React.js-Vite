@@ -1,0 +1,79 @@
+<!-- import React, { useState } from 'react'
+import Cards from './Cards/Cards'
+const App = () => {
+  const [img, setimg] = useState([])
+  const f_d = () => {
+    let data=fetch('https://picsum.photos/v2/list?page=1&limit=50').then((d) => d.json())
+      .then((fd) => {
+        setimg(fd)
+      })
+      .catch((err) => console.error(err))
+  }
+  f_d()
+  const [page,setpage]=useState(0)
+  let prev=()=>{
+    setimg(page+1)
+  }
+  let next=()=>{
+    setimg(page-1)
+  }
+  return (
+    <div>
+      <div className="app-container">
+        <Cards d={img}/>
+        <button onClick={prev}>prev</button>
+        <button onClick={next}>next</button>
+      </div>
+    </div>
+  )
+}
+export default App
+
+
+import React from 'react'
+import './Cards.css'
+//hidden visible
+//next prev
+const Cards = ({d}) => {
+  return (
+    <div>
+      <div className="cards-container">
+        <div className="cards">
+            {d.map((e)=>{
+                let {id,download_url}=e
+                return(
+                    <div className="card">
+                    <h5>{id}</h5>
+                    <img src={download_url} alt="img loading..." />
+                    </div>
+                )
+            })}
+        </div>
+
+      </div>
+    </div>
+  )
+}
+
+export default Cards
+
+import React, { useState } from 'react'
+import './App.css'
+import Cards from './Cards/Cards'
+const App = () => {
+    const task=async()=>{
+        let data = await fetch('https://fakestoreapi.com/products')
+        let final_data=await(data.json())
+        console.log(final_data)
+    }
+    task()
+  return (
+    <div>
+      <div className="app-container">
+        <Cards/>
+      </div>
+    </div>
+  )
+}
+
+export default App -->
